@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto'
 import { streamText } from 'ai'
-import { lazu } from '@lazu-ai/ai-sdk-provider'
+import { lazu } from 'lazu-ai'
 
 export const runtime = 'nodejs'
 

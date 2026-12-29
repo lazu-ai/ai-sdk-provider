@@ -77,7 +77,7 @@ test('V4 registry, custom API root, metadata, usage and version', async () => {
   assert.equal(req.body.model, model)
   assert.equal(req.headers.get('authorization'), 'Bearer unit-key')
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)))
-  assert.ok(req.headers.get('user-agent').includes('lazu-ai-sdk-provider/' + pkg.version))
+  assert.ok(req.headers.get('user-agent').includes('lazu-ai/' + pkg.version))
   assert.equal(req.redirect, 'error')
   assert.equal(calls.length, 1)
 })
@@ -98,7 +98,7 @@ test('server key loaded on demand, never forwarded to an alternate API root', as
   assert.equal(b.calls.length, 0)
   assert.equal(a.calls.length, 1)
   assert.equal(a.calls[0].headers.get('authorization'), 'Bearer from-env')
-  assert.ok(!a.calls[0].headers.get('user-agent')?.includes('lazu-ai-sdk-provider'))
+  assert.ok(!a.calls[0].headers.get('user-agent')?.includes('lazu-ai'))
 })
 
 test('concurrent tenants do not share keys', async () => {

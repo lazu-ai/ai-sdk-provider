@@ -1,6 +1,6 @@
 {
-  "name": "@lazu-ai/ai-sdk-provider",
-  "version": "0.1.0",
+  "name": "lazu-ai",
+  "version": "0.1.1",
   "description": "Lazu provider for AI SDK 7. Chat, Responses, embeddings, image generation and editing for Node.js.",
   "license": "MIT",
   "type": "module",

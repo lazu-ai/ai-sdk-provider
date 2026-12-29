@@ -1,4 +1,4 @@
-# Lazu provider for the AI SDK
+# lazu-ai · Lazu provider for the AI SDK
 
 Use [Lazu](https://lazu.ai) in a Node.js application with the [AI SDK](https://ai-sdk.dev/). Call Chat Completions, Responses, embeddings, image generation and image editing through one provider instance. Requests go directly to the configured Lazu API root.
 
@@ -7,7 +7,7 @@ Use [Lazu](https://lazu.ai) in a Node.js application with the [AI SDK](https://a
 Requires Node.js 22 or later, ESM, AI SDK 7 (7.1.22 or later in that major) and Zod 4.1.8 or later in the 4.x line.
 
 ```sh
-npm install @lazu-ai/ai-sdk-provider ai@^7.1.22 zod@^4.1.8
+npm install lazu-ai ai@^7.1.22 zod@^4.1.8
 ```
 
 Set `LAZU_API_KEY` in your server environment. Never expose the key in a browser bundle or a `NEXT_PUBLIC_` variable. Check [available models](https://api.lazu.ai/v1/models) and your project's permissions before choosing IDs. Each example that sends a request can incur charges.
@@ -16,13 +16,13 @@ Set `LAZU_API_KEY` in your server environment. Never expose the key in a browser
 
 ```ts
 import { generateText, streamText } from 'ai'
-import { lazu } from '@lazu-ai/ai-sdk-provider'
+import { lazu } from 'lazu-ai'
 
 const model = lazu('deepseek-flash')
 const answer = await generateText({ model, prompt: 'Name a coastal city in Japan.' })
 console.log(answer.text, answer.response.headers?.['x-request-id'])
 
-const result = streamText({ model, prompt: 'Describe a walk along its harbor.' })
+const result = streamText({ model, prompt: 'Describe a walk along the harbor in Kobe.' })
 for await (const chunk of result.textStream) process.stdout.write(chunk)
 console.log((await result.response).headers?.['x-request-id'])
 ```
@@ -33,7 +33,7 @@ Use `lazu(id)`, `lazu.chat(id)` or `lazu.languageModel(id)` for Chat Completions
 
 ```ts
 import { generateText } from 'ai'
-import { lazu } from '@lazu-ai/ai-sdk-provider'
+import { lazu } from 'lazu-ai'
 
 const result = await generateText({
   model: lazu.responses('gpt-6.3-astra'),
@@ -49,7 +49,7 @@ This entry uses `/responses` and sends `store: false` by default. When supported
 ```ts
 import { generateText, Output, stepCountIs, tool } from 'ai'
 import { z } from 'zod'
-import { lazu } from '@lazu-ai/ai-sdk-provider'
+import { lazu } from 'lazu-ai'
 
 const model = lazu('deepseek-flash')
 const answer = await generateText({
@@ -80,7 +80,7 @@ Use function tools on supported models. The application authorizes and executes 
 
 ```ts
 import { embedMany } from 'ai'
-import { lazu } from '@lazu-ai/ai-sdk-provider'
+import { lazu } from 'lazu-ai'
 
 const { embeddings } = await embedMany({
   model: lazu.embedding('BAAI/bge-m3'),
@@ -95,7 +95,7 @@ console.log(embeddings.map(vector => vector.length))
 
 ```ts
 import { generateImage } from 'ai'
-import { lazu } from '@lazu-ai/ai-sdk-provider'
+import { lazu } from 'lazu-ai'
 
 const model = lazu.image('seedream-5.0-flash')
 const first = await generateImage({
@@ -114,7 +114,7 @@ console.log(edited.image.mediaType, edited.image.uint8Array.length)
 ## Configuration and failure handling
 
 ```ts
-import { createLazu } from '@lazu-ai/ai-sdk-provider'
+import { createLazu } from 'lazu-ai'
 
 const local = createLazu({
   baseURL: 'http://127.0.0.1:3000/v1',
