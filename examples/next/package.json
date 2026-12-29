@@ -1,0 +1,23 @@
+{
+  "name": "lazu-next-example",
+  "private": true,
+  "scripts": {
+    "build": "next build --webpack",
+    "dev": "next dev",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@lazu-ai/ai-sdk-provider": "file:../..",
+    "ai": "7.1.22",
+    "next": "16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.1.8"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}

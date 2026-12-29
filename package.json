@@ -1,0 +1,66 @@
+{
+  "name": "@lazu-ai/ai-sdk-provider",
+  "version": "0.1.0",
+  "description": "Lazu provider for AI SDK 7. Chat, Responses, embeddings, image generation and editing for Node.js.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lazu-ai/ai-sdk-provider.git"
+  },
+  "homepage": "https://github.com/lazu-ai/ai-sdk-provider#readme",
+  "bugs": {
+    "url": "https://github.com/lazu-ai/ai-sdk-provider/issues"
+  },
+  "keywords": [
+    "ai",
+    "ai-sdk",
+    "vercel",
+    "lazu",
+    "provider",
+    "embeddings",
+    "image-generation"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "4.0.145",
+    "@ai-sdk/openai-compatible": "3.0.112",
+    "@ai-sdk/provider": "4.0.43"
+  },
+  "peerDependencies": {
+    "ai": ">=7.1.22 <8",
+    "zod": "^4.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "ai": "7.1.22",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  }
+}
