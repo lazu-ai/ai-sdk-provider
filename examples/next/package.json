@@ -7,7 +7,7 @@
     "start": "next start"
   },
   "dependencies": {
-    "@lazu-ai/ai-sdk-provider": "file:../..",
+    "lazu-ai": "file:../..",
     "ai": "7.1.22",
     "next": "16.5.3",
     "react": "^19.2.0",

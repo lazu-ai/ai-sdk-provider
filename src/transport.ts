@@ -13,7 +13,7 @@ export interface LazuSettings {
 }
 
 const hosted = 'https://api.lazu.ai/v1'
-const agent = 'lazu-ai-sdk-provider/0.1.0'
+const agent = 'lazu-ai/0.1.1'
 
 function apiRoot(value: string) {
   const url = new URL(value)
