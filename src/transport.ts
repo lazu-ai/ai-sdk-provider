@@ -13,7 +13,7 @@ export interface LazuSettings {
 }
 
 const hosted = 'https://api.lazu.ai/v1'
-const agent = 'lazu-ai/0.1.1'
+const agent = 'lazu-ai/0.1.2'
 
 function apiRoot(value: string) {
   const url = new URL(value)
@@ -39,14 +39,11 @@ export function transport(options: LazuSettings) {
   )
 
   function key() {
-    if (
-      typeof window !== 'undefined' ||
-      typeof process === 'undefined' ||
-      !process.versions?.node
-    ) {
-      throw new Error('Use Lazu in a server-side Node.js module.')
+    if (typeof window !== 'undefined') {
+      throw new Error('Use Lazu in a server-side module.')
     }
-    const value = apiKey === undefined && baseURL === hosted ? process.env.LAZU_API_KEY : apiKey
+    const envKey = typeof process !== 'undefined' ? process.env?.LAZU_API_KEY : undefined
+    const value = apiKey === undefined && baseURL === hosted ? envKey : apiKey
     if (typeof value !== 'string' || !/^[\x21-\x7e]+$/.test(value)) {
       throw new LoadAPIKeyError({
         message:

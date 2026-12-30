@@ -115,6 +115,15 @@ function embeddingModel(model: EmbeddingModelV4): EmbeddingModelV4 {
   }
 }
 
+function bytesToBase64(bytes: Uint8Array): string {
+  let binary = ''
+  const chunk = 0x8000
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk))
+  }
+  return btoa(binary)
+}
+
 function imageModel(model: ImageModelV4): ImageModelV4 {
   const seedream = /^(?:bytedance\/)?(?:doubao-|dola-)?seedream-/i.test(model.modelId)
   return {
@@ -147,8 +156,7 @@ function imageModel(model: ImageModelV4): ImageModelV4 {
           if (file.type !== 'file' || !/^image\/(jpeg|png|webp)$/.test(file.mediaType)) {
             throw new TypeError('Expected PNG, JPEG or WebP image data.')
           }
-          const data =
-            typeof file.data === 'string' ? file.data : Buffer.from(file.data).toString('base64')
+          const data = typeof file.data === 'string' ? file.data : bytesToBase64(file.data)
           return 'data:' + file.mediaType + ';base64,' + data
         })
       }
