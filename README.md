@@ -1,13 +1,13 @@
 # lazu-ai · Lazu provider for the AI SDK
 
-Use [Lazu](https://lazu.ai) in a Node.js application with the [AI SDK](https://ai-sdk.dev/). Call Chat Completions, Responses, embeddings, image generation and image editing through one provider instance. Requests go directly to the configured Lazu API root.
+Use [Lazu](https://lazu.ai) in a server-side JavaScript application with the [AI SDK](https://ai-sdk.dev/). Call Chat Completions, Responses, embeddings, image generation and image editing through one provider instance. Requests go directly to the configured Lazu API root.
 
 ## Install
 
-Requires Node.js 22 or later, ESM, AI SDK 7 (7.1.22 or later in that major) and Zod 4.1.8 or later in the 4.x line.
+Requires Node.js 22 or later (or an Edge / Workers runtime with Web `fetch` and `btoa`), ESM, AI SDK 7 (`>=7.1.22 <8`) and Zod (`^3.25.76` or `^4.1.8`).
 
 ```sh
-npm install lazu-ai ai@^7.1.22 zod@^4.1.8
+npm install lazu-ai ai@^7.1.22
 ```
 
 Set `LAZU_API_KEY` in your server environment. Never expose the key in a browser bundle or a `NEXT_PUBLIC_` variable. Check [available models](https://api.lazu.ai/v1/models) and your project's permissions before choosing IDs. Each example that sends a request can incur charges.

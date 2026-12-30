@@ -1,7 +1,7 @@
 {
   "name": "lazu-ai",
-  "version": "0.1.1",
-  "description": "Lazu provider for AI SDK 7. Chat, Responses, embeddings, image generation and editing for Node.js.",
+  "version": "0.1.2",
+  "description": "Lazu provider for AI SDK 7. Chat, Responses, embeddings, image generation and editing.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -49,13 +49,13 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@ai-sdk/openai": "4.0.145",
-    "@ai-sdk/openai-compatible": "3.0.112",
-    "@ai-sdk/provider": "4.0.43"
+    "@ai-sdk/openai": "^4.0.145",
+    "@ai-sdk/openai-compatible": "^3.0.112",
+    "@ai-sdk/provider": "^4.0.43"
   },
   "peerDependencies": {
     "ai": ">=7.1.22 <8",
-    "zod": "^4.1.8"
+    "zod": "^3.25.76 || ^4.1.8"
   },
   "devDependencies": {
     "@types/node": "22.20.8",

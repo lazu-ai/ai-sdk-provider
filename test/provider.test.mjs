@@ -338,6 +338,37 @@ test('Seedream reference images use JSON. Signed downloads have no credentials',
   assert.equal(calls[1].redirect, 'manual')
 })
 
+test('works in Edge / Workers runtimes without Node process or Buffer', async (t) => {
+  const savedProcess = globalThis.process
+  const savedBuffer = globalThis.Buffer
+  t.after(() => {
+    globalThis.process = savedProcess
+    globalThis.Buffer = savedBuffer
+  })
+  Object.defineProperty(globalThis, 'process', { value: undefined, configurable: true, writable: true })
+  Object.defineProperty(globalThis, 'Buffer', { value: undefined, configurable: true, writable: true })
+
+  const chat = fixture()
+  const r = await text(chat.provider(model))
+  assert.equal(r.text, 'ok')
+  assert.equal(chat.calls.length, 1)
+
+  const img = fixture((req) =>
+    req.method === 'GET'
+      ? new Response(new Uint8Array(bytes), { headers: { 'content-type': 'image/png' } })
+      : json({ data: [{ b64_json: png }] }),
+  )
+  const out = await generateImage({
+    model: img.provider.imageModel('seedream-5.0-flash'),
+    prompt: { text: 'edit', images: [new Uint8Array(bytes)] },
+  })
+  assert.equal(out.image.base64, png)
+  assert.equal(img.calls[0].body.image[0], 'data:image/png;base64,' + png)
+
+  const missingKey = fixture(undefined, { apiKey: undefined })
+  await assert.rejects(text(missingKey.provider(model)), /LAZU_API_KEY/)
+})
+
 for (const status of [408, 409, 429, 500, 504, 0]) {
   for (const mode of ['json', 'stream']) {
     test(mode + ' failure ' + status + ' does not replay even with SDK retries', async () => {
