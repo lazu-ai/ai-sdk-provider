@@ -7,7 +7,7 @@ Use [Lazu](https://lazu.ai) in a server-side JavaScript application with the [AI
 Requires Node.js 22 or later (or an Edge / Workers runtime with Web `fetch` and `btoa`), ESM, AI SDK 7 (`>=7.1.22 <8`) and Zod (`^3.25.76` or `^4.1.8`).
 
 ```sh
-npm install lazu-ai ai@^7.1.22
+npm install lazu-ai ai
 ```
 
 Set `LAZU_API_KEY` in your server environment. Never expose the key in a browser bundle or a `NEXT_PUBLIC_` variable. Check [available models](https://api.lazu.ai/v1/models) and your project's permissions before choosing IDs. Each example that sends a request can incur charges.
