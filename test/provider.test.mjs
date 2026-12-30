@@ -340,13 +340,14 @@ test('Seedream reference images use JSON. Signed downloads have no credentials',
 
 test('works in Edge / Workers runtimes without Node process or Buffer', async (t) => {
   const savedProcess = globalThis.process
-  const savedBuffer = globalThis.Buffer
   t.after(() => {
     globalThis.process = savedProcess
-    globalThis.Buffer = savedBuffer
   })
   Object.defineProperty(globalThis, 'process', { value: undefined, configurable: true, writable: true })
-  Object.defineProperty(globalThis, 'Buffer', { value: undefined, configurable: true, writable: true })
+
+  const distIndex = readFileSync(new URL('../dist/index.js', import.meta.url), 'utf8')
+  const distTransport = readFileSync(new URL('../dist/transport.js', import.meta.url), 'utf8')
+  assert.ok(!/\bBuffer\b/.test(distIndex) && !/\bBuffer\b/.test(distTransport))
 
   const chat = fixture()
   const r = await text(chat.provider(model))
